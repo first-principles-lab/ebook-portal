@@ -261,3 +261,123 @@ function analyzeBioText(text) {
     recommendations
   };
 }
+
+
+/**
+ * LLM 기반 고급 분석 엔진
+ * Manus 내장 LLM API를 활용한 지능형 분석
+ */
+
+async function analyzeBioTextWithLLM(text, studentName = "학생") {
+  try {
+    // API 키 확인
+    const apiKey = window.VITE_FRONTEND_FORGE_API_KEY;
+    const apiUrl = window.VITE_FRONTEND_FORGE_API_URL;
+
+    if (!apiKey || !apiUrl) {
+      console.warn('LLM API 키 미설정 - 규칙 기반 분석으로 전환');
+      return null;
+    }
+
+    // 훈련 데이터 기반 프롬프트 구성
+    const systemPrompt = `당신은 한국 의대 입시 전문가입니다. 학생의 생기부 문장을 4대 지능형 분석 지표로 평가합니다.
+
+[4대 지능형 분석 지표]
+1. 논리 밀도 (Density, 0-10): 형용사/부사 비중을 '사실-도구-통찰' 인과관계로 치환 가능성
+   - 0-3: 저밀도 (나열형, 형용사 과다)
+   - 4-6: 중밀도 (혼재)
+   - 7-10: 고밀도 (엔진형, 논리적 인과)
+
+2. 수직 계열화 (Depth, 0-10): 교과 개념 심화 단계
+   - 0-3: L0 (개념 없음)
+   - 4-6: L1→L2 (교과→심화 탐구)
+   - 7-10: L2→L3 (심화→모델 설계)
+
+3. 지적 자생력 (Self-Inquiry, 0-10): 수동적 학습 vs 능동적 질문 비율
+   - 0-3: 수동적 (배웠다, 배우게 되었다)
+   - 4-6: 혼합 (질문과 행동 혼재)
+   - 7-10: 능동적 (왜? 어떻게? 문제 해결)
+
+4. 연결 지능 (Connectivity, 0-10): 이질적 학문의 논리적 결합도
+   - 0-3: 단일 학문
+   - 4-6: 2개 학문 연결
+   - 7-10: 3개 이상 학문 + 사회적 영향
+
+[훈련 데이터 예시]
+Good Case (8-10점): "RNA 추출 실험에서 효소 활성도를 정량화하여 온도 변화에 따른 반응 속도 변화를 모델링했고, 이를 통해 생화학적 원리를 규명했다."
+Bad Case (2-4점): "생물 시간에 효소에 대해 배웠고 흥미로워했다."
+
+[출력 형식]
+JSON 형식으로 다음을 포함:
+{
+  "density": 0-10,
+  "depth": 0-10,
+  "selfInquiry": 0-10,
+  "connectivity": 0-10,
+  "overallScore": 0-10,
+  "diagnosis": "진단 (위험/주의/합격 시그널)",
+  "criticalWeakness": "치명적 약점",
+  "revisedSentence": "역설계된 고밀도 문장",
+  "recommendations": ["권고사항1", "권고사항2", ...],
+  "toolsToAdd": ["추가할 도구1", "추가할 도구2", ...],
+  "verbsToReplace": [{"from": "저밀도동사", "to": "고밀도동사"}, ...]
+}`;
+
+    const userPrompt = `다음 학생의 생기부 문장을 분석해주세요:
+
+[학생명]: ${studentName}
+[원문]: ${text}
+
+4대 지능형 분석 지표로 점수를 매기고, 저밀도 → 고밀도 변환 처방을 제시해주세요.`;
+
+    // LLM API 호출
+    const response = await fetch(`${apiUrl}/v1/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'gpt-4-turbo',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ],
+        response_format: { type: 'json_object' },
+        temperature: 0.7,
+        max_tokens: 1500
+      })
+    });
+
+    if (!response.ok) {
+      console.error('LLM API 오류:', response.status, response.statusText);
+      return null;
+    }
+
+    const data = await response.json();
+    const content = data.choices[0].message.content;
+    const result = JSON.parse(content);
+
+    // 점수 정규화
+    return {
+      density: Math.min(10, Math.max(0, result.density || 0)),
+      depth: Math.min(10, Math.max(0, result.depth || 0)),
+      selfInquiry: Math.min(10, Math.max(0, result.selfInquiry || 0)),
+      connectivity: Math.min(10, Math.max(0, result.connectivity || 0)),
+      overallScore: Math.min(10, Math.max(0, result.overallScore || 0)),
+      diagnosis: result.diagnosis || '분석 불가',
+      severity: result.overallScore < 4 ? 'high' : result.overallScore < 7 ? 'medium' : 'low',
+      criticalWeakness: result.criticalWeakness || '',
+      revisedSentence: result.revisedSentence || '',
+      recommendations: result.recommendations || [],
+      densityPrescription: {
+        toolsToAdd: result.toolsToAdd || [],
+        verbsToReplace: result.verbsToReplace || []
+      },
+      isLLMAnalysis: true
+    };
+  } catch (error) {
+    console.error('LLM 분석 오류:', error);
+    return null;
+  }
+}

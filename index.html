@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의대 입시 전략 포털 - 생기부 제1원리 해체와 재조립</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      border-bottom: 2px solid #4f46e5;
+      padding: 20px 0;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 700;
+      color: #4f46e5;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: #666;
+      font-weight: 400;
+    }
+
+    .pdf-download {
+      background: #4f46e5;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .pdf-download:hover {
+      background: #4338ca;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Main Content */
+    .hero {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #1f2937;
+      line-height: 1.4;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(120deg, #4f46e5, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #666;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      color: #4f46e5;
+      border-bottom-color: #4f46e5;
+    }
+
+    .tab-btn:hover {
+      color: #4f46e5;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Card */
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: #999;
+      margin-top: 6px;
+    }
+
+    /* Button */
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .btn-primary {
+      background: #4f46e5;
+      color: white;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #333;
+      margin-right: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    /* Results */
+    .results {
+      display: none;
+    }
+
+    .results.show {
+      display: block;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .score-card {
+      background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid #d1d5db;
+    }
+
+    .score-label {
+      font-size: 12px;
+      color: #666;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .score-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 8px;
+    }
+
+    .score-bar {
+      height: 6px;
+      background: #d1d5db;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+      transition: width 0.5s ease;
+    }
+
+    .diagnosis {
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .diagnosis.high {
+      background: #fee2e2;
+      border-left: 4px solid #dc2626;
+    }
+
+    .diagnosis.medium {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .diagnosis.low {
+      background: #d1fae5;
+      border-left: 4px solid #10b981;
+    }
+
+    .diagnosis-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .diagnosis-text h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .diagnosis-text p {
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* Prescription */
+    .prescription-section {
+      margin-bottom: 20px;
+    }
+
+    .prescription-section h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+
+    .tool-item {
+      background: #ede9fe;
+      border-left: 3px solid #7c3aed;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .verb-replacement {
+      background: white;
+      border: 1px solid #d1d5db;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .verb-old {
+      color: #dc2626;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .verb-arrow {
+      color: #999;
+    }
+
+    .verb-new {
+      color: #10b981;
+      font-weight: 600;
+    }
+
+    .revised-sentence {
+      background: #ecfdf5;
+      border-left: 4px solid #10b981;
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #333;
+      line-height: 1.8;
+    }
+
+    .recommendations {
+      background: #f0f9ff;
+      border-left: 4px solid #0ea5e9;
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .recommendations h4 {
+      margin-bottom: 12px;
+      color: #0369a1;
+      font-size: 14px;
+    }
+
+    .recommendation-item {
+      font-size: 13px;
+      color: #333;
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .recommendation-item:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #0ea5e9;
+      font-weight: 700;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .action-buttons button {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+      transition: width 0.5s ease;
+    }
+
+    /* Loading */
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .loading.show {
+      display: block;
+    }
+
+    .spinner {
+      border: 3px solid #e5e7eb;
+      border-top: 3px solid #4f46e5;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+
+      .hero {
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .tabs {
+        gap: 5px;
+      }
+
+      .tab-btn {
+        padding: 10px 15px;
+        font-size: 12px;
+      }
+
+      .score-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .action-buttons button {
+        width: 100%;
+      }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #666;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+
+    .footer-text {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div>
+          <div class="logo">
+            <div class="logo-icon">📚</div>
+            <div>
+              <div>의대 입시 전략 포털</div>
+              <div class="header-subtitle">생기부 제1원리 해체와 재조립</div>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="pdf-download" onclick="downloadEbook(event)">📥 전자책 다운로드</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>당신의 생기부를 <span class="highlight">압도적인 합격 시그널</span>로</h1>
+      <p>100만 원짜리 컨설팅이 알려주지 않는 제1원리 사고. 평범한 활동을 고밀도 논리 구조로 재조립하여 평가자를 자극하는 문장으로 변환합니다.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('analyzer')">🔍 고급 분석</button>
+      <button class="tab-btn" onclick="switchTab('about')">📖 이 책에 대해</button>
+      <button class="tab-btn" onclick="switchTab('resources')">📚 자료실</button>
+    </div>
+
+    <!-- Tab: Analyzer -->
+    <div id="analyzer" class="tab-content active">
+      <div class="card">
+        <h2>🚀 생기부 고급 분석 (논리 밀도 분석 엔진)</h2>
+        <p class="card-subtitle">4대 지능형 분석 지표(Density, Depth, Self-Inquiry, Connectivity)로 당신의 생기부를 정량적/정성적으로 진단합니다.</p>
+
+        <div class="form-group">
+          <label for="studentName">학생명 (선택사항)</label>
+          <input type="text" id="studentName" placeholder="이름을 입력하면 분석 리포트에 포함됩니다">
+        </div>
+
+        <div class="form-group">
+          <label for="bioText">생기부 세특 문장을 붙여넣으세요</label>
+          <textarea id="bioText" placeholder="예: 카탈레이스 실험을 통해 효소의 활성도를 열심히 탐구했습니다. 깊이 있게 이해하게 되었습니다..."></textarea>
+          <p class="form-hint">최소 10개 문장 이상 입력하면 더 정확한 분석이 가능합니다.</p>
+        </div>
+
+        <button class="btn btn-primary" onclick="analyzeText()">고급 분석하기</button>
+
+        <!-- Loading -->
+        <div id="loading" class="loading">
+          <div class="spinner"></div>
+          <p>분석 중...</p>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="results">
+          <!-- Score Grid -->
+          <div class="score-grid" style="margin-top: 30px;">
+            <div class="score-card">
+              <div class="score-label">논리 밀도</div>
+              <div class="score-value" id="densityScore">0</div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="densityBar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="score-card">
+              <div class="score-label">수직 계열화</div>
+              <div class="score-value" id="depthScore">0</div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="depthBar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="score-card">
+              <div class="score-label">지적 자생력</div>
+              <div class="score-value" id="selfInquiryScore">0</div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="selfInquiryBar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="score-card">
+              <div class="score-label">연결 지능</div>
+              <div class="score-value" id="connectivityScore">0</div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="connectivityBar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overall Score -->
+          <div class="score-card" style="grid-column: 1 / -1; text-align: center; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white;">
+            <div class="score-label" style="color: rgba(255,255,255,0.9);">종합 점수</div>
+            <div class="score-value" id="overallScore" style="color: white;">0</div>
+          </div>
+
+          <!-- Diagnosis -->
+          <div id="diagnosis" class="diagnosis"></div>
+
+          <!-- Tabs for Prescription -->
+          <div class="tabs" style="margin-top: 30px;">
+            <button class="tab-btn active" onclick="switchResultTab('indicators')">📊 4대 지표</button>
+            <button class="tab-btn" onclick="switchResultTab('prescription')">💊 처방</button>
+          </div>
+
+          <!-- Indicators Tab -->
+          <div id="indicators" class="tab-content active">
+            <div id="indicatorsContent"></div>
+          </div>
+
+          <!-- Prescription Tab -->
+          <div id="prescription" class="tab-content">
+            <div id="prescriptionContent"></div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn btn-secondary" onclick="downloadReport()">📄 리포트 다운로드</button>
+            <button class="btn btn-secondary" onclick="shareResult()">🔗 공유하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: About -->
+    <div id="about" class="tab-content">
+      <div class="card">
+        <h2>📖 이 책에 대해</h2>
+        <p style="margin-bottom: 20px;">이 포털은 크몽 만족도 5.0을 기록하는 의대 입시 전문가가 집필한 80페이지 전자책을 기반으로 합니다.</p>
+
+        <h3 style="font-size: 18px; margin-top: 20px; margin-bottom: 15px;">📚 5가지 핵심 PART</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+          <div class="card" style="margin: 0;">
+            <h4 style="color: #4f46e5; margin-bottom: 8px;">PART 1: 진단</h4>
+            <p style="font-size: 13px; color: #666;">나열형 vs 엔진형 판별식. 당신의 생기부는 어느 쪽인가?</p>
+          </div>
+          <div class="card" style="margin: 0;">
+            <h4 style="color: #4f46e5; margin-bottom: 8px;">PART 2: 해체</h4>
+            <p style="font-size: 13px; color: #666;">소재를 원자로 쪼개는 3단계 템플릿. 제1원리 사고의 시작.</p>
+          </div>
+          <div class="card" style="margin: 0;">
+            <h4 style="color: #4f46e5; margin-bottom: 8px;">PART 3: 확장</h4>
+            <p style="font-size: 13px; color: #666;">계열별 수직 계열화 바이블. 의대/공대/경영 사례 포함.</p>
+          </div>
+          <div class="card" style="margin: 0;">
+            <h4 style="color: #4f46e5; margin-bottom: 8px;">PART 4: 설계</h4>
+            <p style="font-size: 13px; color: #666;">합격하는 세특 문장 역설계 알고리즘. 고밀도 동사 50선.</p>
+          </div>
+          <div class="card" style="margin: 0;">
+            <h4 style="color: #4f46e5; margin-bottom: 8px;">PART 5: 브랜딩</h4>
+            <p style="font-size: 13px; color: #666;">연결 지능을 활용한 중앙 집중식 서사 설계법.</p>
+          </div>
+        </div>
+
+        <h3 style="font-size: 18px; margin-top: 30px; margin-bottom: 15px;">🎯 3대 핵심 엔진</h3>
+        <div style="display: grid; gap: 15px;">
+          <div style="padding: 15px; background: #f0f9ff; border-left: 4px solid #0ea5e9; border-radius: 6px;">
+            <strong style="color: #0369a1;">자기 객관화 엔진</strong>
+            <p style="font-size: 13px; color: #555; margin-top: 6px;">무지를 인지하고 성장하는 자생력을 증명합니다.</p>
+          </div>
+          <div style="padding: 15px; background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 6px;">
+            <strong style="color: #92400e;">수직 계열화 엔진</strong>
+            <p style="font-size: 13px; color: #555; margin-top: 6px;">교과 개념을 도구로 심화 탐구하는 능력을 보여줍니다.</p>
+          </div>
+          <div style="padding: 15px; background: #ecfdf5; border-left: 4px solid #10b981; border-radius: 6px;">
+            <strong style="color: #065f46;">연결 지능 엔진</strong>
+            <p style="font-size: 13px; color: #555; margin-top: 6px;">활동을 중앙 집중식 서사로 통합하는 지능을 입증합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Resources -->
+    <div id="resources" class="tab-content">
+      <div class="card">
+        <h2>📚 자료실</h2>
+        <p class="card-subtitle">80페이지 전자책 및 워크시트 템플릿을 다운로드하세요.</p>
+
+        <div style="display: grid; gap: 15px; margin-top: 20px;">
+          <div style="padding: 20px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border-radius: 8px; text-align: center;">
+            <div style="font-size: 32px; margin-bottom: 10px;">📥</div>
+            <h3 style="margin-bottom: 8px;">전자책 다운로드</h3>
+            <p style="font-size: 13px; margin-bottom: 15px; opacity: 0.9;">80페이지 완전판 워크북</p>
+            <button class="btn btn-secondary" onclick="downloadEbook()" style="background: white; color: #4f46e5;">다운로드</button>
+          </div>
+
+          <div style="padding: 20px; background: #f3f4f6; border-radius: 8px; text-align: center;">
+            <div style="font-size: 32px; margin-bottom: 10px;">📄</div>
+            <h3 style="margin-bottom: 8px;">워크시트 템플릿</h3>
+            <p style="font-size: 13px; margin-bottom: 15px; color: #666;">직접 작성 가능한 양식</p>
+            <button class="btn btn-secondary" onclick="alert('워크시트 템플릿은 전자책에 포함되어 있습니다.')">다운로드</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-text">© 2026 Manus AI - 크몽 만족도 5.0 의대 입시 전문가</div>
+    <div class="footer-text">이 책의 모든 워크시트를 채우는 순간, 당신은 100만 원짜리 컨설팅을 뛰어넘는 자기 객관화 엔진을 장착합니다.</div>
+  </footer>
+
+  <script src="analyzer.js"></script>
+  <script>
+    function switchTab(tabName) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Show selected tab
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    function switchResultTab(tabName) {
+      // Hide all result tabs
+      document.querySelectorAll('#indicators, #prescription').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tabs .tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Show selected result tab
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    function analyzeText() {
+      const bioText = document.getElementById('bioText').value;
+      const studentName = document.getElementById('studentName').value;
+
+      if (bioText.length < 10) {
+        alert('최소 10자 이상 입력해주세요.');
+        return;
+      }
+
+      // Show loading
+      document.getElementById('loading').classList.add('show');
+      document.getElementById('results').classList.remove('show');
+
+      // Simulate analysis delay
+      setTimeout(() => {
+        const result = analyzeBioText(bioText);
+        displayResults(result, studentName);
+        document.getElementById('loading').classList.remove('show');
+        document.getElementById('results').classList.add('show');
+      }, 500);
+    }
+
+    function displayResults(result, studentName) {
+      // Update scores
+      document.getElementById('densityScore').textContent = result.density;
+      document.getElementById('depthScore').textContent = result.depth;
+      document.getElementById('selfInquiryScore').textContent = result.selfInquiry;
+      document.getElementById('connectivityScore').textContent = result.connectivity;
+      document.getElementById('overallScore').textContent = result.overallScore;
+
+      // Update progress bars
+      document.getElementById('densityBar').style.width = (result.density * 10) + '%';
+      document.getElementById('depthBar').style.width = (result.depth * 10) + '%';
+      document.getElementById('selfInquiryBar').style.width = (result.selfInquiry * 10) + '%';
+      document.getElementById('connectivityBar').style.width = (result.connectivity * 10) + '%';
+
+      // Update diagnosis
+      const diagnosisDiv = document.getElementById('diagnosis');
+      const icons = { high: '⚠️', medium: '⚡', low: '✅' };
+      diagnosisDiv.className = 'diagnosis ' + result.severity;
+      diagnosisDiv.innerHTML = `
+        <div class="diagnosis-icon">${icons[result.severity]}</div>
+        <div class="diagnosis-text">
+          <h3>${result.diagnosis}</h3>
+          ${result.criticalWeakness ? `<p>${result.criticalWeakness}</p>` : ''}
+        </div>
+      `;
+
+      // Update indicators content
+      document.getElementById('indicatorsContent').innerHTML = `
+        <p style="margin-bottom: 20px; color: #666;">4대 지능형 분석 지표의 상세 설명입니다.</p>
+        <div style="display: grid; gap: 15px;">
+          <div style="padding: 15px; background: #f0f9ff; border-left: 4px solid #0ea5e9; border-radius: 6px;">
+            <strong style="color: #0369a1;">논리 밀도 (Density): ${result.density}/10</strong>
+            <p style="font-size: 13px; color: #555; margin-top: 6px;">형용사/부사 비중을 '사실-도구-통찰' 인과관계로 치환 가능성을 측정합니다.</p>
+          </div>
+          <div style="padding: 15px; background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 6px;">
+            <strong style="color: #92400e;">수직 계열화 (Depth): ${result.depth}/10</strong>
+            <p style="font-size: 13px; color: #555; margin-top: 6px;">교과 개념(L1) → 심화 탐구(L2) → 모델 설계(L3) 단계를 판별합니다.</p>
+          </div>
+          <div style="padding: 15px; background: #ecfdf5; border-left: 4px solid #10b981; border-radius: 6px;">
+            <strong style="color: #065f46;">지적 자생력 (Self-Inquiry): ${result.selfInquiry}/10</strong>
+            <p style="font-size: 13px; color: #555; margin-top: 6px;">'받은 교육'과 '스스로 던진 질문'의 비율을 분석합니다.</p>
+          </div>
+          <div style="padding: 15px; background: #fee2e2; border-left: 4px solid #dc2626; border-radius: 6px;">
+            <strong style="color: #991b1b;">연결 지능 (Connectivity): ${result.connectivity}/10</strong>
+            <p style="font-size: 13px; color: #555; margin-top: 6px;">이질적 학문의 논리적 결합도를 평가합니다.</p>
+          </div>
+        </div>
+      `;
+
+      // Update prescription content
+      let prescriptionHTML = '';
+
+      if (result.densityPrescription.toolsToAdd.length > 0) {
+        prescriptionHTML += '<div class="prescription-section">';
+        prescriptionHTML += '<h4>추가할 도구</h4>';
+        result.densityPrescription.toolsToAdd.forEach(tool => {
+          prescriptionHTML += `<div class="tool-item">+ ${tool}</div>`;
+        });
+        prescriptionHTML += '</div>';
+      }
+
+      if (result.densityPrescription.verbsToReplace.length > 0) {
+        prescriptionHTML += '<div class="prescription-section">';
+        prescriptionHTML += '<h4>교체할 동사</h4>';
+        result.densityPrescription.verbsToReplace.forEach(verb => {
+          prescriptionHTML += `
+            <div class="verb-replacement">
+              <span class="verb-old">${verb.from}</span>
+              <span class="verb-arrow">→</span>
+              <span class="verb-new">${verb.to}</span>
+            </div>
+          `;
+        });
+        prescriptionHTML += '</div>';
+      }
+
+      prescriptionHTML += '<div class="prescription-section">';
+      prescriptionHTML += '<h4>역설계된 최종 문장</h4>';
+      prescriptionHTML += `<div class="revised-sentence">${result.revisedSentence}</div>`;
+      prescriptionHTML += '</div>';
+
+      if (result.recommendations.length > 0) {
+        prescriptionHTML += '<div class="recommendations">';
+        prescriptionHTML += '<h4>개선 권고사항</h4>';
+        result.recommendations.forEach(rec => {
+          prescriptionHTML += `<div class="recommendation-item">${rec}</div>`;
+        });
+        prescriptionHTML += '</div>';
+      }
+
+      document.getElementById('prescriptionContent').innerHTML = prescriptionHTML;
+
+      // Store result for sharing
+      window.lastAnalysisResult = result;
+      window.lastStudentName = studentName;
+    }
+
+    function downloadReport() {
+      const result = window.lastAnalysisResult;
+      const studentName = window.lastStudentName || '익명';
+
+      if (!result) {
+        alert('먼저 분석을 완료해주세요.');
+        return;
+      }
+
+      const reportText = `
+=== 생기부 고급 분석 리포트 ===
+학생명: ${studentName}
+분석 날짜: ${new Date().toLocaleDateString('ko-KR')}
+
+[4대 지능형 분석 지표]
+- 논리 밀도 (Density): ${result.density}/10
+- 수직 계열화 (Depth): ${result.depth}/10
+- 지적 자생력 (Self-Inquiry): ${result.selfInquiry}/10
+- 연결 지능 (Connectivity): ${result.connectivity}/10
+
+[종합 점수]
+${result.overallScore}/10
+
+[진단]
+${result.diagnosis}
+
+[치명적 약점]
+${result.criticalWeakness}
+
+[논리 밀도 업그레이드 처방]
+추가할 도구:
+${result.densityPrescription.toolsToAdd.map(tool => `- ${tool}`).join('\n')}
+
+교체할 동사:
+${result.densityPrescription.verbsToReplace.map(({ from, to }) => `- '${from}' → '${to}'`).join('\n')}
+
+[역설계된 최종 문장]
+${result.revisedSentence}
+
+[개선 권고사항]
+${result.recommendations.map((rec, idx) => `${idx + 1}. ${rec}`).join('\n')}
+      `;
+
+      const element = document.createElement('a');
+      element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(reportText));
+      element.setAttribute('download', `생기부고급분석_${studentName}_${new Date().getTime()}.txt`);
+      element.style.display = 'none';
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    }
+
+    function shareResult() {
+      const result = window.lastAnalysisResult;
+      if (!result) {
+        alert('먼저 분석을 완료해주세요.');
+        return;
+      }
+
+      const encodedResults = btoa(JSON.stringify({
+        overallScore: result.overallScore,
+        diagnosis: result.diagnosis,
+        density: result.density,
+        depth: result.depth,
+        selfInquiry: result.selfInquiry,
+        connectivity: result.connectivity
+      }));
+
+      const shareUrl = `${window.location.origin}?result=${encodedResults}`;
+      navigator.clipboard.writeText(shareUrl);
+      alert('공유 링크가 클립보드에 복사되었습니다!');
+    }
+
+    function downloadEbook(e) {
+      if (e) e.preventDefault();
+      alert('전자책은 크몽에서 구매하신 분들께 제공됩니다.\n이 포털의 고급 분석 도구를 지금 바로 사용해보세요!');
+    }
+
+    // Check for shared result in URL
+    window.addEventListener('load', () => {
+      const params = new URLSearchParams(window.location.search);
+      const resultParam = params.get('result');
+      if (resultParam) {
+        try {
+          const result = JSON.parse(atob(resultParam));
+          console.log('Shared result:', result);
+          // Display shared result
+          alert(`공유된 분석 결과:\n종합 점수: ${result.overallScore}/10\n진단: ${result.diagnosis}`);
+        } catch (e) {
+          console.error('Failed to parse shared result');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

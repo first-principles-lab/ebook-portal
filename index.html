@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-key" content="${VITE_FRONTEND_FORGE_API_KEY}">
+  <meta name="api-url" content="${VITE_FRONTEND_FORGE_API_URL}">
   <title>의대 입시 전략 포털 - 생기부 제1원리 해체와 재조립</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
   <style>
@@ -769,19 +771,8 @@
     <div class="footer-text">이 책의 모든 워크시트를 채우는 순간, 당신은 100만 원짜리 컨설팅을 뛰어넘는 자기 객관화 엔진을 장착합니다.</div>
   </footer>
 
+  <script src="env-loader.js"></script>
   <script src="analyzer.js"></script>
-  <script>
-    // 환경변수 초기화 (Vercel 배포 시 자동 주입됨)
-    // 주입된 환경변수를 window 객체에 할당
-    window.VITE_FRONTEND_FORGE_API_KEY = '${VITE_FRONTEND_FORGE_API_KEY}' || '';
-    window.VITE_FRONTEND_FORGE_API_URL = '${VITE_FRONTEND_FORGE_API_URL}' || '';
-    
-    // 디버깅용
-    if (window.location.hostname !== 'localhost') {
-      console.log('[Vercel Env] API Key loaded:', !!window.VITE_FRONTEND_FORGE_API_KEY);
-      console.log('[Vercel Env] API URL loaded:', !!window.VITE_FRONTEND_FORGE_API_URL);
-    }
-  </script>
   <script>
     function switchTab(tabName) {
       // Hide all tabs

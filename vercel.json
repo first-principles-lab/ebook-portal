@@ -1,5 +1,24 @@
 {
   "buildCommand": "echo 'Static site - no build needed'",
   "outputDirectory": ".",
-  "public": true
+  "public": true,
+  "env": {
+    "VITE_FRONTEND_FORGE_API_KEY": "@vite_frontend_forge_api_key",
+    "VITE_FRONTEND_FORGE_API_URL": "@vite_frontend_forge_api_url"
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ]
 }
